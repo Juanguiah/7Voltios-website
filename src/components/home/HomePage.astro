@@ -14,7 +14,6 @@ import FaqSection from "./FaqSection.astro";
 import HeroSection from "./HeroSection.astro";
 import MobilitySection from "./MobilitySection.astro";
 import PathwaysSection from "./PathwaysSection.astro";
-import ProductCategoriesSection from "./ProductCategoriesSection.astro";
 import WhySection from "./WhySection.astro";
 
 interface Props {
@@ -63,7 +62,8 @@ const alternates = [
   <main id="contenido-principal" tabindex="-1">
     <HeroSection {locale} />
     <PathwaysSection {locale} />
-    <ProductCategoriesSection {locale} />
+    <!-- Keep old store links useful while the catalog is paused. -->
+    <div id="tienda" aria-hidden="true"></div>
     <MobilitySection {locale} />
     <EngineeringProjectsSection {locale} />
     <WhySection {locale} />

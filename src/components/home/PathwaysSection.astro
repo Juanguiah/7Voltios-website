@@ -1,5 +1,6 @@
 ---
-import StoreIcon from "../StoreIcon.astro";
+import Button from "../Button.astro";
+import { getContactLinks } from "../contactLinks";
 import type { Locale } from "../../config/i18n";
 import { siteContent } from "../../data/siteContent";
 
@@ -9,7 +10,8 @@ interface Props {
 
 const { locale = "es" } = Astro.props;
 const copy = siteContent[locale].pathways;
-const [storeCard, mobilityCard, engineeringCard] = copy.cards;
+const [mobilityCard, engineeringCard] = copy.cards;
+const { capacityStudy } = getContactLinks(locale);
 ---
 
 <section class="pathways" id="servicios" aria-labelledby="pathways-title">
@@ -21,18 +23,6 @@ const [storeCard, mobilityCard, engineeringCard] = copy.cards;
     </header>
 
     <div class="pathways__grid">
-      <article class="pathway-card pathway-card--store" id="comprar-cargador">
-        <div class="pathway-card__icon" aria-hidden="true">
-          <StoreIcon />
-        </div>
-        <span class="pathway-card__category">{storeCard.category}</span>
-        <h3>{storeCard.title}</h3>
-        <p>{storeCard.description}</p>
-        <a class="pathway-card__link" href="#tienda">
-          {storeCard.cta} <span aria-hidden="true">→</span>
-        </a>
-      </article>
-
       <article class="pathway-card pathway-card--mobility" id="solucion-carga">
         <div class="pathway-card__icon" aria-hidden="true">
           <svg viewBox="0 0 48 48">
@@ -67,5 +57,24 @@ const [storeCard, mobilityCard, engineeringCard] = copy.cards;
         </a>
       </article>
     </div>
+
+    <aside
+      class="capacity-callout"
+      id="capacidad-copropiedades"
+      aria-labelledby="capacity-callout-title"
+    >
+      <div>
+        <span class="pathway-card__category">{copy.capacity.eyebrow}</span>
+        <h3 id="capacity-callout-title">{copy.capacity.question}</h3>
+        <p>{copy.capacity.description}</p>
+      </div>
+      <Button
+        class="capacity-callout__action"
+        href={capacityStudy}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={copy.capacity.aria}
+      >{copy.capacity.cta}</Button>
+    </aside>
   </div>
 </section>

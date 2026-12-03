@@ -31,14 +31,13 @@ const contactLinks = getContactLinks(locale);
       <p class="home-hero__lead">{copy.lead}</p>
 
       <div class="home-hero__actions" role="group" aria-label={copy.actionsLabel}>
-        <Button href="#tienda">{copy.storeCta}</Button>
         <Button
           href={contactLinks.installation}
-          variant="secondary"
           target="_blank"
           rel="noopener noreferrer"
           aria-label={copy.installationAria}
         >{copy.installationCta}</Button>
+        <Button href="#servicios" variant="secondary">{copy.servicesCta}</Button>
       </div>
     </div>
 

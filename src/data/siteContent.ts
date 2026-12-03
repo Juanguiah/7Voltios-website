@@ -5,10 +5,10 @@ export const siteContent = {
     meta: {
       title: "7 VOLTIOS | Movilidad Eléctrica y Proyectos Eléctricos",
       description:
-        "Cargadores, instalación e infraestructura para movilidad eléctrica y desarrollo de proyectos eléctricos con respaldo de ingeniería en Colombia.",
+        "Instalación de cargadores, estudios de capacidad para copropiedades e ingeniería para el desarrollo de proyectos eléctricos en Colombia.",
       socialTitle: "7 VOLTIOS | Movilidad Eléctrica y Proyectos Eléctricos",
       socialDescription:
-        "Integramos tecnología, productos e ingeniería para desarrollar soluciones de movilidad eléctrica y proyectos eléctricos.",
+        "Instalación de cargadores, infraestructura de carga y desarrollo de proyectos eléctricos con respaldo de ingeniería.",
       imageAlt: "Infraestructura de carga e ingeniería eléctrica de 7 VOLTIOS",
     },
     skipLink: "Saltar al contenido principal",
@@ -37,27 +37,21 @@ export const siteContent = {
     hero: {
       eyebrowDesktop: "Soluciones de Movilidad Eléctrica · Desarrollo de Proyectos Eléctricos",
       eyebrowMobile: "Movilidad Eléctrica · Proyectos Eléctricos",
-      title: "Cargadores, infraestructura e ingeniería para",
-      titleHighlight: "movilidad eléctrica.",
+      title: "Carga para vehículos eléctricos e",
+      titleHighlight: "ingeniería eléctrica.",
       lead:
-        "Equipos, instalación y soluciones de ingeniería para hogares, copropiedades, comercios y empresas.",
+        "Instalación de cargadores, estudios de capacidad y desarrollo de proyectos eléctricos para hogares, copropiedades, comercios y empresas.",
       actionsLabel: "Acciones principales",
-      storeCta: "Ver Tienda",
+      servicesCta: "Conocer servicios",
       installationCta: "Cotizar instalación",
       installationAria: "Cotizar instalación por WhatsApp. Se abre en una nueva pestaña",
     },
     pathways: {
-      eyebrow: "Tres formas de empezar",
+      eyebrow: "Nuestras líneas de servicio",
       title: "¿Qué podemos ayudarte a resolver?",
       intro:
-        "Elige la ruta que mejor describe tu necesidad: adquirir tecnología, desarrollar una solución de carga o ejecutar un proyecto eléctrico.",
+        "Encuentra apoyo para desarrollar una solución de carga o llevar adelante tu proyecto eléctrico.",
       cards: [
-        {
-          category: "Tienda",
-          title: "¿Buscas un cargador o tecnología para movilidad eléctrica?",
-          description: "Cargadores, wallbox, adaptadores, conectores y tecnología especializada.",
-          cta: "Ver productos",
-        },
         {
           category: "Soluciones de Movilidad Eléctrica",
           title: "¿Necesitas instalar un cargador o desarrollar infraestructura de carga?",
@@ -71,6 +65,14 @@ export const siteContent = {
           cta: "Conocer servicios",
         },
       ],
+      capacity: {
+        eyebrow: "Para copropiedades",
+        question: "¿Está preparada tu infraestructura para la llegada de vehículos eléctricos?",
+        description:
+          "Evaluamos la capacidad disponible, los riesgos y las condiciones técnicas y normativas para definir si tu infraestructura está preparada y qué necesita para crecer de forma segura. Así, la administración puede planificar la carga por etapas.",
+        cta: "Solicitar estudio de capacidad",
+        aria: "Solicitar estudio de capacidad por WhatsApp. Se abre en una nueva pestaña",
+      },
     },
     products: {
       eyebrow: "Tienda de Movilidad Eléctrica",
@@ -146,8 +148,6 @@ export const siteContent = {
         },
       ],
       relatedLabel: "Servicios relacionados",
-      relatedProductsQuestion: "¿Aún no tienes cargador?",
-      relatedProductsLink: "Conoce nuestros equipos.",
       relatedEngineeringQuestion: "¿Tu proyecto requiere modificaciones importantes?",
       relatedEngineeringLink: "Conoce nuestros servicios de desarrollo de proyectos eléctricos.",
     },
@@ -184,7 +184,7 @@ export const siteContent = {
       ],
       engineeringCta: "Solicitar un servicio de ingeniería",
       engineeringAria: "Solicitar un servicio de ingeniería por WhatsApp. Se abre en una nueva pestaña",
-      technologyCta: "Conocer tecnología para movilidad eléctrica",
+      mobilityCta: "Conocer soluciones de movilidad eléctrica",
     },
     about: {
       eyebrow: "Nosotros",
@@ -218,7 +218,7 @@ export const siteContent = {
       eyebrow: "Preguntas frecuentes",
       title: "Respuestas claras antes de iniciar tu proyecto.",
       intro:
-        "Aquí resolvemos las dudas más comunes sobre nuestros productos y servicios. Si tu caso es diferente, conversemos para entenderlo.",
+        "Aquí resolvemos las dudas más comunes sobre nuestros servicios. Si tu caso es diferente, conversemos para entenderlo.",
       missingQuestion: "¿Tu pregunta no está aquí?",
       missingAnswer: "Cuéntanos brevemente qué necesitas.",
       cta: "Consultar por WhatsApp",
@@ -226,7 +226,7 @@ export const siteContent = {
     },
     contact: {
       eyebrow: "Hablemos de tu proyecto",
-      title: "¿Necesitas un cargador, una instalación o una solución de ingeniería?",
+      title: "¿Necesitas una solución de carga o apoyo de ingeniería eléctrica?",
       description: "Cuéntanos qué necesitas y te ayudaremos a definir el siguiente paso.",
       channelsLabel: "Canales de atención",
       whatsappAria: "Escríbenos por WhatsApp. Se abre en una nueva pestaña",
@@ -254,10 +254,10 @@ export const siteContent = {
     meta: {
       title: "7 VOLTIOS | Electric Mobility and Electrical Projects",
       description:
-        "EV chargers, installation, charging infrastructure and electrical project development backed by engineering expertise in Colombia.",
+        "EV charger installation, capacity studies for residential communities, and electrical project development in Colombia.",
       socialTitle: "7 VOLTIOS | Electric Mobility and Electrical Projects",
       socialDescription:
-        "We integrate technology, products and engineering to deliver electric mobility solutions and electrical projects in Colombia.",
+        "EV charger installation, charging infrastructure, and electrical project development backed by engineering expertise.",
       imageAlt: "EV charging infrastructure and electrical engineering by 7 VOLTIOS",
     },
     skipLink: "Skip to main content",
@@ -286,27 +286,21 @@ export const siteContent = {
     hero: {
       eyebrowDesktop: "Electric Mobility Solutions · Electrical Project Development",
       eyebrowMobile: "Electric Mobility · Electrical Projects",
-      title: "EV chargers, infrastructure and engineering for",
-      titleHighlight: "electric mobility.",
+      title: "EV charging and",
+      titleHighlight: "electrical engineering.",
       lead:
-        "Equipment, installation and engineering solutions for homes, residential communities, commercial properties and companies in Colombia.",
+        "EV charger installation, capacity studies, and electrical project development for homes, residential communities, commercial properties, and companies in Colombia.",
       actionsLabel: "Primary actions",
-      storeCta: "View Store",
+      servicesCta: "Explore services",
       installationCta: "Request installation quote",
       installationAria: "Request an installation quote on WhatsApp. Opens in a new tab",
     },
     pathways: {
-      eyebrow: "Three ways to get started",
+      eyebrow: "Our services",
       title: "What can we help you solve?",
       intro:
-        "Choose the path that best matches your needs: purchase technology, develop a charging solution or execute an electrical project.",
+        "Get support with an EV charging solution or with developing your electrical project.",
       cards: [
-        {
-          category: "Store",
-          title: "Looking for an EV charger or electric mobility technology?",
-          description: "EV chargers, wallboxes, adapters, connectors and specialized technology.",
-          cta: "View products",
-        },
         {
           category: "Electric Mobility Solutions",
           title: "Need to install an EV charger or develop charging infrastructure?",
@@ -320,6 +314,14 @@ export const siteContent = {
           cta: "Explore services",
         },
       ],
+      capacity: {
+        eyebrow: "For residential communities",
+        question: "Is your electrical infrastructure ready for electric vehicles?",
+        description:
+          "We assess available capacity, risks, and technical and regulatory conditions to determine whether your infrastructure is ready and what it needs to grow safely. That helps property managers plan EV charging in phases.",
+        cta: "Request a capacity study",
+        aria: "Request a capacity study on WhatsApp. Opens in a new tab",
+      },
     },
     products: {
       eyebrow: "Electric Mobility Store",
@@ -395,8 +397,6 @@ export const siteContent = {
         },
       ],
       relatedLabel: "Related services",
-      relatedProductsQuestion: "Do you still need an EV charger?",
-      relatedProductsLink: "Explore our equipment.",
       relatedEngineeringQuestion: "Does your project require significant electrical upgrades?",
       relatedEngineeringLink: "Explore our electrical project development services.",
     },
@@ -433,7 +433,7 @@ export const siteContent = {
       ],
       engineeringCta: "Request an engineering service",
       engineeringAria: "Request an electrical engineering service on WhatsApp. Opens in a new tab",
-      technologyCta: "Explore electric mobility technology",
+      mobilityCta: "Explore electric mobility solutions",
     },
     about: {
       eyebrow: "About us",
@@ -467,7 +467,7 @@ export const siteContent = {
       eyebrow: "Frequently asked questions",
       title: "Clear answers before starting your project.",
       intro:
-        "Here we answer common questions about our products and services. If your situation is different, let us discuss it with you.",
+        "Here we answer common questions about our services. If your situation is different, let’s discuss it.",
       missingQuestion: "Is your question not listed here?",
       missingAnswer: "Tell us briefly what you need.",
       cta: "Ask on WhatsApp",
@@ -475,7 +475,7 @@ export const siteContent = {
     },
     contact: {
       eyebrow: "Let’s discuss your project",
-      title: "Do you need an EV charger, an installation or an engineering solution?",
+      title: "Need an EV charging solution or electrical engineering support?",
       description: "Tell us what you need and we will help you define the next step.",
       channelsLabel: "Contact channels",
       whatsappAria: "Contact us on WhatsApp. Opens in a new tab",

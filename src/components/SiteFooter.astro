@@ -24,7 +24,7 @@ const homeLabel = siteContent[locale].navigation.home;
 const defaultHomeHref = localeConfig[locale].homePath;
 const year = Astro.props.year ?? 2026;
 const homeHref = Astro.props.homeHref ?? defaultHomeHref;
-const storeHref = Astro.props.storeHref ?? `${defaultHomeHref}#tienda`;
+const { storeHref } = Astro.props;
 const mobilityHref = Astro.props.mobilityHref ?? `${defaultHomeHref}#movilidad-electrica`;
 const engineeringHref =
   Astro.props.engineeringHref ?? `${defaultHomeHref}#desarrollo-proyectos-electricos`;
@@ -42,7 +42,7 @@ const contactHref = Astro.props.contactHref ?? `${defaultHomeHref}#contacto`;
     />
 
     <nav class="footer__nav" aria-label={copy.navigationLabel}>
-      <a href={storeHref}>{copy.store}</a>
+      {storeHref && <a href={storeHref}>{copy.store}</a>}
       <a class="footer__nav-service" href={mobilityHref}>{copy.mobility}</a>
       <a class="footer__nav-service" href={engineeringHref}>{copy.engineering}</a>
       <a href={aboutHref}>{copy.about}</a>

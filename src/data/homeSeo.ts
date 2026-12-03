@@ -39,18 +39,9 @@ export function getHomeStructuredData(locale: Locale = "es") {
           name: "Colombia",
         },
         knowsAbout: [
-          ...copy.products.categories.map((category) => category.title),
           ...copy.mobility.services.map((service) => service.title),
           ...copy.engineering.services.map((service) => service.title),
         ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: copy.products.eyebrow,
-          itemListElement: copy.products.categories.map((category) => ({
-            "@type": "OfferCatalog",
-            name: category.title,
-          })),
-        },
       },
       {
         "@type": "WebSite",

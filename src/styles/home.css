@@ -164,8 +164,53 @@
 
 .pathways__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
+}
+
+.capacity-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px clamp(22px, 4vw, 50px);
+  margin-top: 22px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid rgba(11, 102, 100, 0.23);
+  border-radius: 22px;
+  background: #eaf5f6;
+  color: var(--blue-dark);
+}
+
+.capacity-callout h3 {
+  margin: 8px 0 10px;
+  font-size: clamp(20px, 2.3vw, 29px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.capacity-callout p {
+  max-width: 69ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.capacity-callout__action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .capacity-callout {
+    grid-template-columns: 1fr;
+  }
+
+  .capacity-callout__action {
+    justify-self: start;
+  }
 }
 
 .pathway-card {
@@ -309,16 +354,6 @@
 
   .home-hero h1 {
     font-size: clamp(36px, 4.2vw, 48px);
-  }
-}
-
-@media (min-width: 641px) and (max-width: 1020px) {
-  .pathways__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pathway-card:last-child {
-    grid-column: 1 / -1;
   }
 }
 
@@ -733,9 +768,7 @@
 }
 
 .mobility-section__related {
-  display: grid;
   margin-top: 34px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   overflow: hidden;
   border: 1px solid rgba(63, 214, 208, 0.22);
   border-radius: 18px;
@@ -747,10 +780,6 @@
   color: rgba(217, 230, 242, 0.8);
   font-size: 14px;
   line-height: 1.6;
-}
-
-.mobility-section__related p + p {
-  border-left: 1px solid rgba(63, 214, 208, 0.18);
 }
 
 .mobility-section__related a {
@@ -1080,15 +1109,6 @@
 
   .mobility-service-card {
     min-height: 0;
-  }
-
-  .mobility-section__related {
-    grid-template-columns: 1fr;
-  }
-
-  .mobility-section__related p + p {
-    border-top: 1px solid rgba(63, 214, 208, 0.18);
-    border-left: 0;
   }
 
   .why .why-grid--pillars {

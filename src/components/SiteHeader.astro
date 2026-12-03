@@ -25,7 +25,7 @@ const homeHref = Astro.props.homeHref ?? defaultHomeHref;
 const mobilityHref = Astro.props.mobilityHref ?? `${defaultHomeHref}#movilidad-electrica`;
 const engineeringHref =
   Astro.props.engineeringHref ?? `${defaultHomeHref}#desarrollo-proyectos-electricos`;
-const storeHref = Astro.props.storeHref ?? `${defaultHomeHref}#tienda`;
+const { storeHref } = Astro.props;
 const aboutHref = Astro.props.aboutHref ?? `${defaultHomeHref}#nosotros`;
 const whatsappHref = Astro.props.whatsappHref ?? contactLinks.quote;
 ---
@@ -48,10 +48,12 @@ const whatsappHref = Astro.props.whatsappHref ?? contactLinks.quote;
         <span class="nav-mobility__compact">{copy.mobility}</span>
       </a>
       <a href={engineeringHref}>{copy.engineering}</a>
-      <a class="nav-store" href={storeHref}>
-        <StoreIcon />
-        <span>{copy.store}</span>
-      </a>
+      {storeHref && (
+        <a class="nav-store" href={storeHref}>
+          <StoreIcon />
+          <span>{copy.store}</span>
+        </a>
+      )}
       <a href={aboutHref}>{copy.about}</a>
     </nav>
 
@@ -60,10 +62,12 @@ const whatsappHref = Astro.props.whatsappHref ?? contactLinks.quote;
       id="primary-navigation"
       aria-label={copy.mobileLabel}
     >
-      <a class="nav-store" href={storeHref}>
-        <StoreIcon />
-        <span>{copy.store}</span>
-      </a>
+      {storeHref && (
+        <a class="nav-store" href={storeHref}>
+          <StoreIcon />
+          <span>{copy.store}</span>
+        </a>
+      )}
       <a href={homeHref}>{copy.home}</a>
       <a href={mobilityHref} aria-label={copy.mobilityAria}>{copy.mobilityMobile}</a>
       <a href={engineeringHref}>{copy.engineering}</a>
