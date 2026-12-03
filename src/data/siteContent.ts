@@ -38,7 +38,7 @@ export const siteContent = {
       serviceNavLabel: "Líneas de servicio",
       mobilityLabel: "Movilidad eléctrica",
       projectsLabel: "Proyectos eléctricos",
-      title: "Está preparada tu red eléctrica",
+      title: "¿Está preparada tu red eléctrica",
       titleHighlight: "para la carga vehicular?",
       lead:
         "Desarrollamos infraestructura de carga para vehículos eléctricos en hogares, copropiedades y comercios. Integramos tu cargador a la instalación eléctrica con respaldo de ingeniería.",
