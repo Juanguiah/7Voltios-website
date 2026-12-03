@@ -35,16 +35,18 @@ export const siteContent = {
       stayAction: "Continue in Spanish",
     },
     hero: {
-      eyebrowDesktop: "Soluciones de Movilidad Eléctrica · Desarrollo de Proyectos Eléctricos",
-      eyebrowMobile: "Movilidad Eléctrica · Proyectos Eléctricos",
-      title: "Carga para vehículos eléctricos e",
-      titleHighlight: "ingeniería eléctrica.",
+      serviceNavLabel: "Líneas de servicio",
+      mobilityLabel: "Movilidad eléctrica",
+      projectsLabel: "Proyectos eléctricos",
+      title: "Está preparada tu red eléctrica",
+      titleHighlight: "para la carga vehicular?",
       lead:
-        "Instalación de cargadores, estudios de capacidad y desarrollo de proyectos eléctricos para hogares, copropiedades, comercios y empresas.",
+        "Desarrollamos infraestructura de carga para vehículos eléctricos en hogares, copropiedades y comercios. Integramos tu cargador a la instalación eléctrica con respaldo de ingeniería.",
       actionsLabel: "Acciones principales",
-      servicesCta: "Conocer servicios",
-      installationCta: "Cotizar instalación",
-      installationAria: "Cotizar instalación por WhatsApp. Se abre en una nueva pestaña",
+      projectCta: "Cotizar mi proyecto",
+      projectAria: "Cotizar mi proyecto por WhatsApp. Se abre en una nueva pestaña",
+      installationCta: "Instalar mi cargador",
+      installationAria: "Instalar mi cargador: consulta por WhatsApp. Se abre en una nueva pestaña",
     },
     pathways: {
       eyebrow: "Nuestras líneas de servicio",
@@ -67,9 +69,9 @@ export const siteContent = {
       ],
       capacity: {
         eyebrow: "Para copropiedades",
-        question: "¿Está preparada tu infraestructura para la llegada de vehículos eléctricos?",
+        question: "Estudios de capacidad eléctrica",
         description:
-          "Evaluamos la capacidad disponible, los riesgos y las condiciones técnicas y normativas para definir si tu infraestructura está preparada y qué necesita para crecer de forma segura. Así, la administración puede planificar la carga por etapas.",
+          "Evaluamos la demanda del edificio y la capacidad eléctrica disponible para planificar la instalación de puntos de carga por etapas.",
         cta: "Solicitar estudio de capacidad",
         aria: "Solicitar estudio de capacidad por WhatsApp. Se abre en una nueva pestaña",
       },
@@ -118,8 +120,12 @@ export const siteContent = {
         "Solicitar una cotización de instalación por WhatsApp. Se abre en una nueva pestaña",
     },
     mobility: {
+      propertyValue: {
+        title: "Dale más valor a tu propiedad con un punto de carga vehicular.",
+        description: "Una comodidad para quienes viven allí y un servicio adicional para quienes visitan tu negocio.",
+      },
       eyebrow: "Soluciones de Movilidad Eléctrica",
-      title: "Soluciones de carga que empiezan por entender tu infraestructura.",
+      title: "Soluciones de carga para vehículos eléctricos",
       intro:
         "Desarrollamos soluciones de carga para hogares, copropiedades, comercios y empresas. Integramos equipos, instalación e ingeniería para cargar de forma segura y confiable.",
       sectorsTitle: "Sectores que atendemos",
@@ -133,14 +139,14 @@ export const siteContent = {
           aria: "Cotizar instalación por WhatsApp. Se abre en una nueva pestaña",
         },
         {
-          title: "Estudios de capacidad y viabilidad para carga de vehículos eléctricos",
+          title: "Estudios de capacidad y viabilidad",
           description:
             "Evaluamos la capacidad disponible y las condiciones técnicas de la instalación antes de definir la solución de carga.",
           cta: "Solicitar estudio de capacidad",
           aria: "Solicitar estudio de capacidad por WhatsApp. Se abre en una nueva pestaña",
         },
         {
-          title: "Infraestructura eléctrica para sistemas de carga",
+          title: "Infraestructura de carga",
           description:
             "Diseñamos y desarrollamos la infraestructura eléctrica necesaria para uno o múltiples puntos de carga.",
           cta: "Cotizar infraestructura de carga",
@@ -284,16 +290,18 @@ export const siteContent = {
       stayAction: "Continuar en inglés",
     },
     hero: {
-      eyebrowDesktop: "Electric Mobility Solutions · Electrical Project Development",
-      eyebrowMobile: "Electric Mobility · Electrical Projects",
-      title: "EV charging and",
-      titleHighlight: "electrical engineering.",
+      serviceNavLabel: "Service areas",
+      mobilityLabel: "Electric mobility",
+      projectsLabel: "Electrical projects",
+      title: "Is your electrical system ready",
+      titleHighlight: "for EV charging?",
       lead:
-        "EV charger installation, capacity studies, and electrical project development for homes, residential communities, commercial properties, and companies in Colombia.",
+        "We develop EV charging infrastructure for homes, residential communities, and businesses. Our engineers help integrate your charger with your electrical installation.",
       actionsLabel: "Primary actions",
-      servicesCta: "Explore services",
-      installationCta: "Request installation quote",
-      installationAria: "Request an installation quote on WhatsApp. Opens in a new tab",
+      projectCta: "Get a project quote",
+      projectAria: "Get a project quote on WhatsApp. Opens in a new tab",
+      installationCta: "Install my charger",
+      installationAria: "Install my charger: inquire on WhatsApp. Opens in a new tab",
     },
     pathways: {
       eyebrow: "Our services",
@@ -316,9 +324,9 @@ export const siteContent = {
       ],
       capacity: {
         eyebrow: "For residential communities",
-        question: "Is your electrical infrastructure ready for electric vehicles?",
+        question: "Electrical capacity studies",
         description:
-          "We assess available capacity, risks, and technical and regulatory conditions to determine whether your infrastructure is ready and what it needs to grow safely. That helps property managers plan EV charging in phases.",
+          "We assess the building’s electricity demand and available capacity to plan EV charging installations in phases.",
         cta: "Request a capacity study",
         aria: "Request a capacity study on WhatsApp. Opens in a new tab",
       },
@@ -367,6 +375,10 @@ export const siteContent = {
       installationAria: "Request an installation quote on WhatsApp. Opens in a new tab",
     },
     mobility: {
+      propertyValue: {
+        title: "Add value to your property with an EV charging point.",
+        description: "A convenience for residents and an added service for visitors to your business.",
+      },
       eyebrow: "Electric Mobility Solutions",
       title: "Charging solutions that start by understanding your infrastructure.",
       intro:
@@ -382,14 +394,14 @@ export const siteContent = {
           aria: "Request an installation quote on WhatsApp. Opens in a new tab",
         },
         {
-          title: "Capacity and feasibility studies for EV charging",
+          title: "Capacity and feasibility studies",
           description:
             "We assess available capacity and the technical conditions of the electrical installation before defining the charging solution.",
           cta: "Request a capacity study",
           aria: "Request a capacity study on WhatsApp. Opens in a new tab",
         },
         {
-          title: "Electrical infrastructure for charging systems",
+          title: "EV charging infrastructure",
           description:
             "We design and develop the electrical infrastructure required for one or multiple charging points.",
           cta: "Request infrastructure quote",

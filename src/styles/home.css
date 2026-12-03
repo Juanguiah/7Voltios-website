@@ -1530,3 +1530,91 @@
     transform: none;
   }
 }
+
+/* EV charging is the first service the home page should make easy to scan. */
+#servicios .mobility-section {
+  padding-block: clamp(36px, 6vw, 74px);
+}
+
+#servicios .mobility-section__header {
+  display: block;
+  max-width: 55rem;
+  margin-bottom: 26px;
+}
+
+#servicios .mobility-section__header::after {
+  display: none;
+}
+
+#servicios .mobility-section__sectors {
+  margin-top: 28px;
+}
+
+#servicios .capacity-panel {
+  padding-block: clamp(28px, 4vw, 54px);
+}
+
+#capacidad-copropiedades {
+  margin-top: 0;
+  scroll-margin-top: 7rem;
+}
+
+#servicios .mobility-service-card p {
+  text-align: start;
+}
+
+.home-hero__service-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  column-gap: 0.65em;
+}
+
+.home-hero__service-nav a,
+.home-hero__service-nav a:hover,
+.home-hero__service-nav a:focus-visible {
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.home-hero__service-nav a {
+  padding-block: 4px;
+}
+
+@media (max-width: 760px) {
+  .home-hero__service-nav {
+    font-size: clamp(10.5px, 3.1vw, 12px);
+    letter-spacing: 0.025em;
+  }
+}
+
+#movilidad-electrica {
+  scroll-margin-top: 7rem;
+}
+
+#desarrollo-proyectos-electricos {
+  scroll-margin-top: 7rem;
+}
+
+.mobility-section__property-value {
+  margin-block: clamp(26px, 3.4vw, 44px) 0;
+  padding-block: 4px;
+  padding-inline-start: clamp(14px, 2.3vw, 28px);
+  border-inline-start: 2px solid var(--teal);
+}
+
+.mobility-section__property-value h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(21px, 2.4vw, 32px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.mobility-section__property-value p {
+  margin: 8px 0 0;
+  color: #bdcede;
+  line-height: 1.55;
+  text-align: start;
+}

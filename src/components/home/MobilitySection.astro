@@ -10,7 +10,6 @@ interface Props {
 const { locale = "es" } = Astro.props;
 const copy = siteContent[locale].mobility;
 const contactLinks = getContactLinks(locale);
-const localeTag = locale === "es" ? "es-CO" : "en";
 ---
 
 <section
@@ -20,19 +19,10 @@ const localeTag = locale === "es" ? "es-CO" : "en";
 >
   <div class="mobility-section__inner">
     <header class="mobility-section__header">
-      <span class="mobility-section__eyebrow">{copy.eyebrow.toLocaleUpperCase(localeTag)}</span>
-      <h2 id="mobility-section-title">{copy.title}</h2>
-      <p class="mobility-section__intro">{copy.intro}</p>
+      <h2 id="mobility-section-title">{locale === "es" ? "Soluciones para tu proyecto de carga" : "Solutions for your EV charging project"}</h2>
     </header>
 
-    <aside class="mobility-section__sectors" aria-labelledby="mobility-sectors-title">
-      <h3 id="mobility-sectors-title">{copy.sectorsTitle}</h3>
-      <ul role="list">
-        {copy.sectors.map((sector) => <li>{sector}</li>)}
-      </ul>
-    </aside>
-
-    <ul class="mobility-section__services" role="list">
+    <ul class="mobility-section__services" id="solucion-carga" role="list">
       <li class="mobility-section__service-item">
         <article class="mobility-service-card">
           <div class="mobility-service-card__icon" aria-hidden="true">
@@ -97,6 +87,18 @@ const localeTag = locale === "es" ? "es-CO" : "en";
         </article>
       </li>
     </ul>
+
+    <aside class="mobility-section__property-value" aria-labelledby="mobility-property-title">
+      <h3 id="mobility-property-title">{copy.propertyValue.title}</h3>
+      <p>{copy.propertyValue.description}</p>
+    </aside>
+
+    <aside class="mobility-section__sectors" aria-labelledby="mobility-sectors-title">
+      <h3 id="mobility-sectors-title">{copy.sectorsTitle}</h3>
+      <ul role="list">
+        {copy.sectors.map((sector) => <li>{sector}</li>)}
+      </ul>
+    </aside>
 
     <div class="mobility-section__related" role="group" aria-label={copy.relatedLabel}>
       <p>

@@ -61,10 +61,12 @@ const alternates = [
 
   <main id="contenido-principal" tabindex="-1">
     <HeroSection {locale} />
-    <PathwaysSection {locale} />
-    <!-- Keep old store links useful while the catalog is paused. -->
+    <!-- Keep old service and store links useful while the catalog is paused. -->
     <div id="tienda" aria-hidden="true"></div>
-    <MobilitySection {locale} />
+    <div id="servicios">
+      <MobilitySection {locale} />
+      <PathwaysSection {locale} />
+    </div>
     <EngineeringProjectsSection {locale} />
     <WhySection {locale} />
     <FaqSection {locale} />

@@ -17,12 +17,11 @@ const contactLinks = getContactLinks(locale);
 <section class="home-hero" aria-labelledby="home-hero-title">
   <div class="home-hero__inner">
     <div class="home-hero__content">
-      <span class="home-hero__eyebrow home-hero__eyebrow--desktop">
-        {copy.eyebrowDesktop}
-      </span>
-      <span class="home-hero__eyebrow home-hero__eyebrow--mobile">
-        {copy.eyebrowMobile}
-      </span>
+      <nav class="home-hero__eyebrow home-hero__service-nav" aria-label={copy.serviceNavLabel}>
+        <a href="#movilidad-electrica">{copy.mobilityLabel}</a>
+        <span aria-hidden="true">·</span>
+        <a href="#desarrollo-proyectos-electricos">{copy.projectsLabel}</a>
+      </nav>
 
       <h1 id="home-hero-title">
         {copy.title} <strong>{copy.titleHighlight}</strong>
@@ -32,12 +31,18 @@ const contactLinks = getContactLinks(locale);
 
       <div class="home-hero__actions" role="group" aria-label={copy.actionsLabel}>
         <Button
+          href={contactLinks.infrastructure}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={copy.projectAria}
+        >{copy.projectCta}</Button>
+        <Button
           href={contactLinks.installation}
+          variant="secondary"
           target="_blank"
           rel="noopener noreferrer"
           aria-label={copy.installationAria}
         >{copy.installationCta}</Button>
-        <Button href="#servicios" variant="secondary">{copy.servicesCta}</Button>
       </div>
     </div>
 
