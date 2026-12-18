@@ -3,9 +3,9 @@ import type { Locale } from "../config/i18n";
 export const homeFaqsByLocale = {
   es: [
     {
-      question: "¿7 VOLTIOS instala cargadores para vehículos eléctricos?",
+      question: "¿7 VOLTIOS diseña e instala infraestructura de carga vehicular?",
       answer:
-        "Sí. Instalamos e integramos soluciones de carga para vehículos eléctricos. Si el proyecto lo requiere, podemos suministrar el cargador como parte de la solución.",
+        "Sí. Diseñamos e instalamos soluciones de carga para vehículos eléctricos según la viabilidad técnica de cada proyecto. Si el alcance lo requiere, podemos suministrar el cargador como parte de la solución.",
     },
     {
       question: "¿Pueden instalar un cargador que ya tengo?",
@@ -40,9 +40,9 @@ export const homeFaqsByLocale = {
   ],
   en: [
     {
-      question: "Does 7 VOLTIOS install EV chargers?",
+      question: "Does 7 VOLTIOS design and install EV charging infrastructure?",
       answer:
-        "Yes. We install and integrate EV charging solutions. If the project calls for it, we can supply the charger as part of the solution.",
+        "Yes. We design and install EV charging solutions based on each project's technical feasibility. If the scope calls for it, we can supply the charger as part of the solution.",
     },
     {
       question: "Can you install a charger I already own?",

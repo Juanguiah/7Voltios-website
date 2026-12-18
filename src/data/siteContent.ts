@@ -5,10 +5,10 @@ export const siteContent = {
     meta: {
       title: "7 VOLTIOS | Movilidad Eléctrica y Proyectos Eléctricos",
       description:
-        "Instalación de cargadores, estudios de capacidad para copropiedades e ingeniería para el desarrollo de proyectos eléctricos en Colombia.",
+        "Diseño e instalación de infraestructura de carga vehicular, estudios de capacidad para copropiedades y proyectos eléctricos en Colombia.",
       socialTitle: "7 VOLTIOS | Movilidad Eléctrica y Proyectos Eléctricos",
       socialDescription:
-        "Instalación de cargadores, infraestructura de carga y desarrollo de proyectos eléctricos con respaldo de ingeniería.",
+        "Diseño e instalación de infraestructura de carga vehicular y desarrollo de proyectos eléctricos con respaldo de ingeniería.",
       imageAlt: "Infraestructura de carga e ingeniería eléctrica de 7 VOLTIOS",
     },
     skipLink: "Saltar al contenido principal",
@@ -41,12 +41,12 @@ export const siteContent = {
       title: "¿Está preparada tu red eléctrica",
       titleHighlight: "para la carga vehicular?",
       lead:
-        "Desarrollamos infraestructura de carga para vehículos eléctricos en hogares, copropiedades y comercios. Integramos tu cargador a la instalación eléctrica con respaldo de ingeniería.",
+        "Diseñamos e instalamos infraestructura de carga para vehículos eléctricos en hogares, copropiedades y comercios. Integramos tu cargador a la red eléctrica con respaldo de ingeniería.",
       actionsLabel: "Acciones principales",
       projectCta: "Cotizar mi proyecto",
       projectAria: "Cotizar mi proyecto por WhatsApp. Se abre en una nueva pestaña",
-      installationCta: "Instalar mi cargador",
-      installationAria: "Instalar mi cargador: consulta por WhatsApp. Se abre en una nueva pestaña",
+      installationCta: "Instalar un punto de carga",
+      installationAria: "Instalar un punto de carga: consulta por WhatsApp. Se abre en una nueva pestaña",
     },
     pathways: {
       eyebrow: "Nuestras líneas de servicio",
@@ -56,8 +56,8 @@ export const siteContent = {
       cards: [
         {
           category: "Soluciones de Movilidad Eléctrica",
-          title: "¿Necesitas instalar un cargador o desarrollar infraestructura de carga?",
-          description: "Instalación, estudios de capacidad y soluciones de infraestructura.",
+          title: "¿Necesitas un punto de carga o preparar tu propiedad para varios?",
+          description: "Diseño e instalación de infraestructura de carga y estudios de capacidad eléctrica.",
           cta: "Conocer soluciones",
         },
         {
@@ -132,11 +132,11 @@ export const siteContent = {
       sectors: ["Hogares", "Copropiedades", "Comercios", "Empresas"],
       services: [
         {
-          title: "Instalación de cargadores",
+          title: "Diseño e instalación de infraestructura de carga vehicular",
           description:
-            "Instalamos cargadores para hogares, copropiedades, comercios y empresas, integrando las protecciones y los elementos asociados.",
+            "Evaluamos la capacidad eléctrica y desarrollamos soluciones de infraestructura de carga para vehículos eléctricos, desde la ingeniería hasta la instalación, según la viabilidad técnica de cada proyecto.",
           cta: "Cotizar instalación",
-          aria: "Cotizar instalación por WhatsApp. Se abre en una nueva pestaña",
+          aria: "Cotizar instalación de un punto de carga por WhatsApp. Se abre en una nueva pestaña",
         },
         {
           title: "Estudios de capacidad y viabilidad",
@@ -260,10 +260,10 @@ export const siteContent = {
     meta: {
       title: "7 VOLTIOS | Electric Mobility and Electrical Projects",
       description:
-        "EV charger installation, capacity studies for residential communities, and electrical project development in Colombia.",
+        "EV charging infrastructure design and installation, capacity studies for residential communities, and electrical projects in Colombia.",
       socialTitle: "7 VOLTIOS | Electric Mobility and Electrical Projects",
       socialDescription:
-        "EV charger installation, charging infrastructure, and electrical project development backed by engineering expertise.",
+        "EV charging infrastructure design and installation, and electrical project development backed by engineering expertise.",
       imageAlt: "EV charging infrastructure and electrical engineering by 7 VOLTIOS",
     },
     skipLink: "Skip to main content",
@@ -296,12 +296,12 @@ export const siteContent = {
       title: "Is your electrical system ready",
       titleHighlight: "for EV charging?",
       lead:
-        "We develop EV charging infrastructure for homes, residential communities, and businesses. Our engineers help integrate your charger with your electrical installation.",
+        "We design and install EV charging infrastructure for homes, residential communities, and businesses. Our engineers help integrate your charger with your electrical system.",
       actionsLabel: "Primary actions",
       projectCta: "Get a project quote",
       projectAria: "Get a project quote on WhatsApp. Opens in a new tab",
-      installationCta: "Install my charger",
-      installationAria: "Install my charger: inquire on WhatsApp. Opens in a new tab",
+      installationCta: "Install a charging point",
+      installationAria: "Install a charging point: inquire on WhatsApp. Opens in a new tab",
     },
     pathways: {
       eyebrow: "Our services",
@@ -311,8 +311,8 @@ export const siteContent = {
       cards: [
         {
           category: "Electric Mobility Solutions",
-          title: "Need to install an EV charger or develop charging infrastructure?",
-          description: "Installation, capacity studies and infrastructure solutions.",
+          title: "Need one charging point or want to prepare your property for several?",
+          description: "Charging infrastructure design and installation, and electrical capacity studies.",
           cta: "Explore solutions",
         },
         {
@@ -387,11 +387,11 @@ export const siteContent = {
       sectors: ["Homes", "Residential communities", "Commercial properties", "Companies"],
       services: [
         {
-          title: "EV charger installation",
+          title: "EV charging infrastructure design and installation",
           description:
-            "We install EV chargers for homes, residential communities, commercial properties and companies, integrating the required protection and associated equipment.",
+            "We assess electrical capacity and develop EV charging infrastructure from engineering through installation, based on each project's technical feasibility.",
           cta: "Request installation quote",
-          aria: "Request an installation quote on WhatsApp. Opens in a new tab",
+          aria: "Request an installation quote for a charging point on WhatsApp. Opens in a new tab",
         },
         {
           title: "Capacity and feasibility studies",

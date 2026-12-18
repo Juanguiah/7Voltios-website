@@ -29,7 +29,7 @@ export function getContactLinks(locale: Locale = "es") {
         `Hello. I would like to request a quote from 7 VOLTIOS.\n${fields}\nProject needs:`,
       ),
       installation: createWhatsAppUrl(
-        `Hello. I would like a quote from 7 VOLTIOS for an EV charger installation.\n${fields}`,
+        `Hello. I would like a quote from 7 VOLTIOS to design and install an EV charging point.\n${fields}`,
       ),
       products: createWhatsAppUrl(
         `Hello. I would like advice from 7 VOLTIOS on selecting an EV charger.\n${fields}`,
@@ -62,7 +62,7 @@ export function getContactLinks(locale: Locale = "es") {
       `Hola. Quisiera solicitar una cotización con 7 VOLTIOS.\n${fields}\nNecesidad:`,
     ),
     installation: createWhatsAppUrl(
-      `Hola. Quisiera cotizar con 7 VOLTIOS la instalación de un cargador para vehículo eléctrico.\n${fields}`,
+      `Hola. Quisiera cotizar con 7 VOLTIOS el diseño y la instalación de un punto de carga para vehículo eléctrico.\n${fields}`,
     ),
     products: createWhatsAppUrl(
       `Hola. Quisiera recibir asesoría para elegir un cargador para vehículo eléctrico con 7 VOLTIOS.\n${fields}`,
