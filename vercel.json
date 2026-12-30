@@ -33,5 +33,27 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "destination": "https://ph-group-chi.vercel.app/",
+      "source": "/phgroup/"
+    },
+    {
+      "destination": "https://ph-group-chi.vercel.app/assets/logo-ph-group-horizontal.svg",
+      "source": "/phgroup/assets/logo-ph-group-horizontal.svg"
+    },
+    {
+      "destination": "https://ph-group-chi.vercel.app/assets/logo-administracion-ph.png",
+      "source": "/phgroup/assets/logo-administracion-ph.png"
+    },
+    {
+      "destination": "https://ph-group-chi.vercel.app/assets/logo-inmobiliaria-ph.svg",
+      "source": "/phgroup/assets/logo-inmobiliaria-ph.svg"
+    },
+    {
+      "destination": "https://ph-group-chi.vercel.app/assets/hero-residential.webp",
+      "source": "/phgroup/assets/hero-residential.webp"
+    }
   ]
 }
