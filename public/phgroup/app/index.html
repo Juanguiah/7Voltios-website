@@ -27,11 +27,28 @@ label,summary{font-weight:600;font-size:14px}summary{cursor:pointer}details p{ma
 .row button{font-size:22px;background:#f8eeee;color:#953c3c;padding:4px}
 
 [role=alert]{color:#a03226;font-weight:600}
-table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
-td,th{padding:13px 7px;border-bottom:1px solid #dee7ea;overflow-wrap:anywhere}
-td:first-child,th:first-child{text-align:left}td:last-child,tfoot{font-weight:bold;color:#006760}
-table{table-layout:fixed;font-size:16px}th{background:#eef5f7;font-size:14px}tfoot td,tfoot td:last-child{background:#103751;color:white}details{margin-top:18px}a{color:#00766f;font-weight:600}#error:empty{display:none}th:first-child{width:18%}th:nth-child(2){width:13%}th:last-child{width:24%}td small{display:block}td small{font-size:12px}
-@media(max-width:600px){#result{padding:12px 6px}#result .bar,#info,#result details{margin-inline:6px}td,th{padding:10px 2px;font-size:clamp(10px,2.96vw,14px)}th{vertical-align:bottom}th:nth-child(2){width:12%}th:first-child{width:16%}th:last-child{width:25%}td small{font-size:9px}td{letter-spacing:-.2px}section{padding:14px}.grid label:first-child{grid-column:1/-1}.grid{gap:8px;align-items:end}.row{gap:8px}}
+#result{min-width:0}
+.table-wrap{overflow-x:auto;overscroll-behavior-x:contain;border-radius:10px}
+#swipe{margin:0 0 8px;color:#006760;font-size:12px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+td,th{padding:15px 12px;white-space:nowrap;border-bottom:1px solid #dce6e9}
+thead{background:#edf4f6}th{font-size:14px;color:#345360}
+td:first-child,th:first-child{text-align:left;padding-left:18px}
+td:last-child,th:last-child{padding-right:18px}
+tbody td:last-child{font-weight:700;color:#006760}
+tfoot{background:#103751}tfoot td{color:white;font-weight:700;padding-block:17px;border:0}
+details{margin-top:18px}#error:empty{display:none}
+@media(max-width:600px){
+ #result{padding:14px 6px}
+ #result .bar,#info,#result details,#swipe{margin-inline:8px}
+ table{font-size:clamp(12px,3.35vw,15px);line-height:1.4}
+ td,th{padding:13px 5px}
+ th{font-size:clamp(11.5px,3.1vw,14px);padding-block:12px}
+ td:first-child,th:first-child{padding-left:11px}
+ td:last-child,th:last-child{padding-right:11px}
+ tfoot td{padding-block:16px}
+ section{padding:14px}.grid label:first-child{grid-column:1/-1}.grid{gap:8px;align-items:end}.row{gap:8px}}
+@media(max-width:350px){td,th{padding-inline:4px}td:first-child,th:first-child{padding-left:10px}td:last-child,th:last-child{padding-right:10px}}
 @media(min-width:740px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .row{grid-template-columns:1fr 1fr 44px}
 section{padding:28px}.hero{padding:36px}.hero svg{width:55%}}
@@ -61,7 +78,8 @@ section{padding:28px}.hero{padding:36px}.hero svg{width:55%}}
 <span role="alert" id="error"></span></section></div>
 <section id="result"><div class="bar"><h2 id="heading" tabindex="-1">Resumen consolidado</h2><span id="ready" role="status"></span></div>
 <p id="info" class="muted" aria-live="polite"></p>
-<table aria-label="Resumen consolidado"><thead><tr><th scope="col">Casa</th><th scope="col">Litros</th><th scope="col">Valor agua</th><th scope="col">Valor descargue</th><th scope="col">Total a pagar</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<small id="swipe" hidden>Desliza la tabla para ver todas las cifras ↔</small>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reparto por casa"><table aria-label="Resumen consolidado"><thead><tr><th scope="col">Casa</th><th scope="col">Litros</th><th scope="col">Agua</th><th scope="col">Descargue</th><th scope="col">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
 <details><summary>¿Cómo se calcula?</summary><p>El valor del carrotanque y el descargue se reparten por separado en proporción a los litros solicitados. Los pesos restantes se asignan a las fracciones más altas y, en caso de empate, por orden de registro.</p></details></section>
 <small>El cálculo se hace en tu navegador. El pedido se borra al recargar.</small></div></main>
 <script>
@@ -144,6 +162,13 @@ function reveal(target,block){
   // El teclado táctil puede cambiar la altura visible después del foco.
   setTimeout(()=>{if(document.activeElement===target)move()},350)
 }
+const tableWrap=document.querySelector('.table-wrap')
+function updateHint(){
+  $('swipe').hidden=tableWrap.scrollWidth<=tableWrap.clientWidth+1
+}
+const layout=new ResizeObserver(updateHint)
+layout.observe(tableWrap)
+layout.observe(tableWrap.querySelector('table'))
 function count(review=false){
   const message=$('error')
   message.textContent=''
