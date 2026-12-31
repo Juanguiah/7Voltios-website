@@ -30,8 +30,8 @@ label,summary{font-weight:600;font-size:14px}summary{cursor:pointer}details p{ma
 table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
 td,th{padding:13px 7px;border-bottom:1px solid #dee7ea;overflow-wrap:anywhere}
 td:first-child,th:first-child{text-align:left}td:last-child,tfoot{font-weight:bold;color:#006760}
-table{table-layout:fixed;font-size:16px}th{background:#eef5f7;font-size:14px}tfoot td,tfoot td:last-child{background:#103751;color:white}details{margin-top:18px}a{color:#00766f;font-weight:600}#error:empty{display:none}th:last-child{width:39%}td small{font-size:12px}
-@media(max-width:600px){td,th{padding:10px 4px;font-size:13px}td small{font-size:10px}section{padding:14px}.grid label:first-child{grid-column:1/-1}.grid{gap:8px;align-items:end}.row{gap:8px}}
+table{table-layout:fixed;font-size:16px}th{background:#eef5f7;font-size:14px}tfoot td,tfoot td:last-child{background:#103751;color:white}details{margin-top:18px}a{color:#00766f;font-weight:600}#error:empty{display:none}th:first-child{width:18%}th:nth-child(2){width:13%}th:last-child{width:24%}td small{display:block}td small{font-size:12px}
+@media(max-width:600px){#result{padding:12px 6px}#result .bar,#info,#result details{margin-inline:6px}td,th{padding:10px 2px;font-size:clamp(10px,2.96vw,14px)}th{vertical-align:bottom}th:nth-child(2){width:12%}th:first-child{width:16%}th:last-child{width:25%}td small{font-size:9px}td{letter-spacing:-.2px}section{padding:14px}.grid label:first-child{grid-column:1/-1}.grid{gap:8px;align-items:end}.row{gap:8px}}
 @media(min-width:740px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .row{grid-template-columns:1fr 1fr 44px}
 section{padding:28px}.hero{padding:36px}.hero svg{width:55%}}
@@ -52,7 +52,7 @@ section{padding:28px}.hero{padding:36px}.hero svg{width:55%}}
 <p role="alert" id="error"></p></section></div>
 <section id="result"><div class="bar"><h2>Resumen consolidado</h2><div class="actions"><button id="csv" class="primary" disabled>Descargar CSV</button><button id="print" disabled>Imprimir</button></div></div>
 <p id="info" class="muted" aria-live="polite"></p>
-<table aria-label="Resumen consolidado"><thead><tr><th scope="col">Casa</th><th scope="col">Litros solicitados</th><th scope="col">Valor a pagar (COP)</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<table aria-label="Resumen consolidado"><thead><tr><th scope="col">Casa</th><th scope="col">Litros</th><th scope="col">Valor agua</th><th scope="col">Valor descargue</th><th scope="col">Total a pagar</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
 <details><summary>¿Cómo se calcula?</summary><p>El valor del carrotanque y el descargue se reparten por separado en proporción a los litros solicitados. Los pesos restantes se asignan a las fracciones más altas y, en caso de empate, por orden de registro.</p></details></section>
 <small>Los datos se borran al recargar. Usa solo ejemplos ficticios.</small></div></main>
 <script>
@@ -138,15 +138,14 @@ function count(){
   try{
     if(!$('date').value) throw Error('Selecciona la fecha del pedido.')
     const r=distribute(number($('water')),number($('unload')),rows)
-    const data=r.houses.map(h=>[h.id+(h.request?'':' (cancelada)'),h.request,h.total])
-    data.push(['TOTAL',r.requested,r.total])
-    $('info').textContent=$('date').value.split('-').reverse().join('/')+' · '+(r.requested?
-      'Carrotanque '+money(r.water)+' · Descargue '+money(r.unload):'Todas las solicitudes están canceladas. Sin cobro.')
-    data.forEach(([id,q,total],i)=>{
+    const data=r.houses.map(h=>[h.id,h.request,h.water,h.unload,h.total])
+    data.push(['TOTAL',r.requested,r.requested?r.water:0,r.requested?r.unload:0,r.total])
+    $('info').textContent=$('date').value.split('-').reverse().join('/')+' · Valores en COP'+(r.requested?'':' · Sin cobro')
+    data.forEach(([id,q,w,d,total],i)=>{
       const tr=(i===data.length-1?foot:body).insertRow()
-      for(const value of [id,num(q),money(total)])tr.insertCell().textContent=value
+      for(const value of [id,num(q),money(w),money(d),money(total)])tr.insertCell().textContent=value
     })
-    $('csv').onclick=()=>download(r,data)
+    $('csv').onclick=()=>download(data)
     $('print').disabled=$('csv').disabled=false
   }catch(err){$('error').textContent=err.message}
 }
@@ -155,8 +154,8 @@ $('editor').oninput=count
 $('sample').onclick=()=>{if(!lines().some(r=>r.id||r.request)||confirm('¿Reemplazar el pedido con el ejemplo?'))reset(true)}
 $('clean').onclick=()=>{if(confirm('¿Borrar el pedido actual?'))reset(false)}
 $('print').onclick=()=>window.print()
-function download(r,data){
-  const records=[['Fecha',$('date').value],['Valor carrotanque ($)',r.water],['Valor descargue ($)',r.unload],[],titles,...data]
+function download(data){
+  const records=[['Fecha',$('date').value],['Moneda','COP'],[],titles,...data]
   const escape=value=>{
     const s=String(value)
     return '"'+(/^[=+\-@\t\r\n]/.test(s)?"'":"")+s.replaceAll('"','""')+'"'
