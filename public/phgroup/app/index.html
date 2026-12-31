@@ -78,14 +78,16 @@ function allocate(amount,weights){
   for(let i=0;i<left;i++) order[i].base++
   return parts.map(p=>p.base)
 }
+const houseKey=id=>id.replace(/^0+(?=[0-9])/,'')
+const validHouse=id=>typeof id==='string'&&/^[0-9]+$/.test(id)
 function distribute(water,unload,rows){
   const valid=n=>Number.isSafeInteger(n)&&n>=0
   const liters=rows.map(r=>r.request)
   const requested=liters.reduce((s,n)=>s+n,0)
   if(![water,unload,water+unload,requested,...liters].every(valid))
     throw Error('Ingresa litros y pesos enteros desde cero en todos los campos. Revisa los valores demasiado grandes.')
-  const ids=rows.map(r=>r.id.trim().toLowerCase())
-  if(ids.includes('')) throw Error('Identifica todas las casas.')
+  if(rows.some(r=>!validHouse(r.id)))throw Error('El número de casa solo admite dígitos.')
+  const ids=rows.map(r=>houseKey(r.id))
   if(new Set(ids).size!==ids.length) throw Error('Hay casas repetidas. Consolida cada solicitud en una fila.')
   if(!rows.length) throw Error('Agrega una casa para empezar.')
   const w=allocate(water,liters),d=allocate(unload,liters)
@@ -97,7 +99,7 @@ const $=id=>document.getElementById(id)
 const num=n=>n.toLocaleString('es-CO',{maximumFractionDigits:2})
 const money=n=>'$'+num(n)
 const number=input=>/^\d+$/.test(input.value.trim())?Number(input.value):NaN
-const labels=['Casa','Solicitud (L)']
+const labels=['N.º de casa','Solicitud (L)']
 function add(id='',request=''){
   const line=document.createElement('div')
   line.className='row'
@@ -106,8 +108,13 @@ function add(id='',request=''){
     label.textContent=labels[i]
     input.autocomplete='off'
     input.value=value
-    if(i) input.inputMode='numeric'
-    else input.maxLength=24
+    input.type='text'
+    input.inputMode='numeric'
+    if(!i){
+      input.pattern='[0-9]*'
+      input.required=true
+      input.maxLength=24
+    }
     label.append(input)
     line.append(label)
     return input
@@ -174,8 +181,9 @@ function count(review=false){
   let liters=0
   for(const line of $('rows').children){
     const [house,q]=line.querySelectorAll('input')
-    const id=house.value.trim(),key=id.toLowerCase()
-    if(!id)return problem(house,'Indica la casa.')
+    const id=house.value,key=houseKey(id)
+    if(!id)return problem(house,'Indica el número de casa.')
+    if(!validHouse(id))return problem(house,'Usa solo dígitos del 0 al 9 para la casa.',true)
     if(ids.has(key))return problem(house,'Esta casa ya aparece en el pedido.',true)
     ids.add(key)
     if(!q.value.trim())return problem(q,'Indica los litros solicitados.')
