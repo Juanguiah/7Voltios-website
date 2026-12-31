@@ -17,6 +17,11 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/phgroup/agua/",
+      "destination": "/phgroup/app/",
+      "permanent": true
     }
   ],
   "headers": [
