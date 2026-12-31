@@ -25,8 +25,8 @@ label,summary{font-weight:600;font-size:14px}summary{cursor:pointer}details p{ma
 .hero>*:not(svg){position:relative}.tag{color:#87e6db;font-weight:700;font-size:12px;letter-spacing:2px}
 .bar{justify-content:space-between;margin:12px 0}.grid,.metrics,.row{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .row{grid-template-columns:1fr 1fr 44px;padding:14px 0;border-bottom:1px solid #dee7ea;align-items:end}
-.row label:first-child{grid-column:1/3}.row button{grid-area:1/3;font-size:22px;background:#f8eeee;color:#953c3c;padding:4px}
-.row label:last-of-type{grid-column:2/4}
+.row button{font-size:22px;background:#f8eeee;color:#953c3c;padding:4px}
+
 [role=alert]{color:#a03226;font-weight:600}
 .metrics b{display:block;font-size:clamp(18px,2vw,25px);overflow-wrap:anywhere}
 .metrics div{background:#edf5f6;padding:12px;border-radius:12px;font-size:14px}
@@ -34,14 +34,14 @@ label,summary{font-weight:600;font-size:14px}summary{cursor:pointer}details p{ma
 table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
 td,th{padding:13px 7px;border-bottom:1px solid #dee7ea;overflow-wrap:anywhere}
 td:first-child,th:first-child{text-align:left}td:last-child,tfoot{font-weight:bold;color:#006760}
-meter{display:block;width:100%;height:10px}#balance{margin:18px 0}
+meter{display:block;width:100%;height:10px}#rates{margin:16px 0}
 @media screen and (max-width:850px){
 thead{display:none}table,tbody,tr,tfoot{display:block}tr{margin:12px 0;border:1px solid #dae4e7;border-radius:12px;overflow:hidden}
 td{display:flex;justify-content:space-between;padding:6px 12px;gap:12px}td:first-child{background:#edf5f6;font-weight:700}
 td:before{content:attr(data-title);color:#546876;font-weight:400}meter{display:none}
 }
-@media(min-width:740px){.grid,.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
-.row{grid-template-columns:1fr 1fr 1fr 44px}.row label:first-child,.row button,.row label:last-of-type{grid-area:auto}
+@media(min-width:740px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{grid-template-columns:1fr 1fr 44px}
 section{padding:28px}.hero{padding:36px}.hero svg{width:55%}#login{padding:36px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}header{gap:6px}section{padding:14px}.metrics{gap:6px}.metrics div{padding:8px}}
 @media print{@page{size:A4 landscape;margin:12mm}body{font-size:12px}.metrics b{font-size:16px}td,th{padding:6px 4px}header button,.actions,nav,details,.hero,#editor{display:none}main{width:100%;margin:0}body{background:white}section{border:0;padding:0}table{font-size:10px}tr{break-inside:avoid}.metrics{grid-template-columns:repeat(4,1fr)}}
@@ -59,16 +59,16 @@ section{padding:28px}.hero{padding:36px}.hero svg{width:55%}#login{padding:36px}
 <p class="tag">PH GROUP &nbsp; / &nbsp; SUMINISTRO</p><h1>Reparto de agua</h1></section>
 <nav><button id="edit">1 · Pedido</button><button id="review">2 · Resumen</button></nav>
 <div id="editor"><small>Usa solo identificadores ficticios. Al salir o recargar se borra el pedido.</small>
-<section><div class="bar"><h2>Datos del pedido</h2><button id="clean" class="plain">Nuevo pedido</button></div>
-<div class="grid"><label>Fecha<input type="date" id="date"></label><label>Agua disponible (L)<input id="supply" inputmode="numeric"></label><label>Carrotanque (COP)<input id="water" inputmode="numeric"></label><label>Descargue (COP)<input id="unload" inputmode="numeric"></label></div></section>
+<section><div class="bar"><h2>Datos del pedido · COP</h2><button id="clean" class="plain">Nuevo pedido</button></div>
+<div class="grid"><label>Fecha<input type="date" id="date"></label><label>Valor carrotanque ($)<input id="water" inputmode="numeric"></label><label>Valor descargue ($)<input id="unload" inputmode="numeric"></label></div></section>
 <section><div class="bar"><h2>Solicitudes por casa</h2><button id="example">Ejemplo de 10.600 L</button><button id="sample">Ejemplo de 6.450 L</button></div>
-<small>Indica cuántos litros caben hoy en cada tanque. Usa cero para una solicitud cancelada.</small>
+<small>Ingresa los litros solicitados por cada casa. Usa cero para una solicitud cancelada.</small>
 <div id="rows"></div><div class="bar"><button id="add">＋ Agregar casa</button><b id="count"></b></div>
 <p role="alert" id="error"></p><div class="actions"><button class="primary" id="calc">Calcular reparto →</button></div></section></div>
 <section hidden id="result"><div class="bar"><h2 id="heading" tabindex="-1"></h2><div class="actions"><button id="csv" class="primary">Descargar CSV</button><button id="print">Imprimir</button></div></div>
-<div class="metrics" id="metrics"></div><p id="balance"></p><small id="rates"></small><table><thead></thead><tbody></tbody><tfoot></tfoot></table>
+<div class="metrics" id="metrics"></div><small id="rates"></small><table><thead></thead><tbody></tbody><tfoot></tfoot></table>
 <div class="actions"><button id="back">← Editar pedido</button></div></section>
-<section><details><summary>¿Cómo se calcula el reparto?</summary><p>La necesidad de cada casa es el menor valor entre solicitud y capacidad libre. Si falta agua, se distribuye en proporción a esas necesidades. El porcentaje indica la participación en los litros asignados.</p><p>El agua y el descargue se cobran por separado, en proporción a los litros asignados. Para cada reparto se toman enteros y se entregan las unidades restantes a las fracciones más altas, en orden de registro si hay empate. Sin entrega no se liquida ningún cobro.</p></details></section>
+<section><details><summary>¿Cómo se calcula el reparto?</summary><p>El porcentaje de cada casa se calcula sobre el total de litros solicitados. Una solicitud en cero queda cancelada y no genera cobro.</p><p>El carrotanque y el descargue se distribuyen por separado según esa proporción. Se toman pesos enteros y los restantes se asignan a las fracciones más altas, en orden de registro si hay empate.</p></details></section>
 <small>Solo datos ficticios · La sesión no guarda cambios.</small></div></main>
 <script>
 // Método de restos mayores del prototipo de PH Group.
@@ -84,37 +84,30 @@ function allocate(amount,weights){
   for(let i=0;i<left;i++) order[i].base++
   return parts.map(p=>p.base)
 }
-function distribute(supply,water,unload,rows){
+function distribute(water,unload,rows){
   const valid=n=>Number.isSafeInteger(n)&&n>=0
-  const sum=key=>rows.reduce((s,r)=>s+r[key],0)
-  const requested=sum('request'),capacity=sum('capacity')
-  if(![supply,water,unload,water+unload,requested,capacity,...rows.flatMap(r=>[r.request,r.capacity])].every(valid))
+  const liters=rows.map(r=>r.request)
+  const requested=liters.reduce((s,n)=>s+n,0)
+  if(![water,unload,water+unload,requested,...liters].every(valid))
     throw Error('Ingresa litros y pesos enteros desde cero en todos los campos. Revisa los valores demasiado grandes.')
   const ids=rows.map(r=>r.id.trim().toLowerCase())
   if(ids.includes('')) throw Error('Identifica todas las casas.')
   if(new Set(ids).size!==ids.length) throw Error('Hay casas repetidas. Consolida cada solicitud en una fila.')
   if(!requested) throw Error('Agrega al menos una solicitud mayor que cero.')
-  const weights=rows.map(r=>Math.min(r.request,r.capacity))
-  const demand=weights.reduce((s,n)=>s+n,0)
-  const assigned=Math.min(supply,demand)
-  const liters=allocate(assigned,weights)
   const w=allocate(water,liters),d=allocate(unload,liters)
-  return {requested,capacity,demand,assigned,supply,surplus:supply-assigned,
-    deficit:demand-assigned,blocked:requested-demand,water,unload,
-    total:assigned?water+unload:0,
-    houses:rows.map((r,i)=>({...r,liters:liters[i],water:w[i],unload:d[i],total:w[i]+d[i]}))}
+  return {requested,water,unload,total:water+unload,
+    houses:rows.map((r,i)=>({...r,water:w[i],unload:d[i],total:w[i]+d[i]}))}
 }
 
 const $=id=>document.getElementById(id)
 const num=n=>n.toLocaleString('es-CO',{maximumFractionDigits:2})
 const money=n=>'$'+num(n)
 const number=input=>/^\d+$/.test(input.value.trim())?Number(input.value):NaN
-const fields=['date','supply','water','unload']
-const labels=['Casa','Solicitud (L)','Capacidad libre (L)']
-function add(id='',request='',capacity=''){
+const labels=['Casa','Solicitud (L)']
+function add(id='',request=''){
   const line=document.createElement('div')
   line.className='row'
-  const inputs=[id,request,capacity].map((value,i)=>{
+  const inputs=[id,request].map((value,i)=>{
     const label=document.createElement('label'),input=document.createElement('input')
     label.textContent=labels[i]
     input.value=value
@@ -143,14 +136,14 @@ function reset(example){
   $('rows').replaceChildren()
   const now=new Date()
   $('date').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
-  $('supply').value=example?10600:''
+
   $('water').value=example?650000:0
   $('unload').value=example?600000:0
   if(example==='small'){
-    $('supply').value=10000
+
     $('unload').value=0
-    ;[500,1000,2000,750,700,500,500,500].forEach((l,i)=>add('Demo '+(i+1),l,l))
-  }else if(example) [1300,300,1200,1000,1500,2500,500,300,1000,1000].forEach((l,i)=>add('Demo '+(i+1),l,l))
+    ;[500,1000,2000,750,700,500,500,500].forEach((l,i)=>add('Demo '+(i+1),l))
+  }else if(example) [1300,300,1200,1000,1500,2500,500,300,1000,1000].forEach((l,i)=>add('Demo '+(i+1),l))
   else add()
 }
 function show(summary){
@@ -180,7 +173,7 @@ $('sample').onclick=()=>{if(confirm('¿Reemplazar el pedido con ocho solicitudes
 $('clean').onclick=()=>{if(confirm('¿Borrar el pedido actual?'))reset(false)}
 $('edit').onclick=$('back').onclick=()=>show(false)
 $('print').onclick=()=>window.print()
-const titles=['Casa','Solicitud (L)','Capacidad (L)','Asignado (L)','Participación','Agua','Descargue','Total (COP)']
+const titles=['Casa','Solicitud (L)','Participación','Carrotanque ($)','Descargue ($)','Total (COP)']
 function tableRow(section,values){
   const tr=document.createElement('tr')
   values.forEach((value,i)=>{
@@ -195,32 +188,31 @@ function tableRow(section,values){
 function summary(r){
   $('heading').textContent='Resumen · '+$('date').value.split('-').reverse().join('/')
   $('metrics').replaceChildren()
-  for(const [label,value] of [['Asignado',num(r.assigned)+' L'],['Sobrante',num(r.surplus)+' L'],['Déficit de oferta',num(r.deficit)+' L'],['Total a pagar',money(r.total)]]){
+  for(const [label,value] of [['Solicitado',num(r.requested)+' L'],['Carrotanque',money(r.water)],['Descargue',money(r.unload)],['Total a pagar',money(r.total)]]){
     const div=document.createElement('div'),b=document.createElement('b')
     b.textContent=value
     div.append(label,b)
     $('metrics').append(div)
   }
-  $('balance').textContent='Disponibles '+num(r.supply)+' L · Solicitados '+num(r.requested)+' L · Sin espacio en tanques '+num(r.blocked)+' L · Pendientes en total '+num(r.requested-r.assigned)+' L'
-  $('rates').textContent=r.assigned?'Por litro asignado (aprox.) · Agua '+money(r.water/r.assigned)+' · Descargue '+money(r.unload/r.assigned):'Sin entrega. Los costos no se distribuyen.'
+  $('rates').textContent='Por litro solicitado (aprox.) · Carrotanque '+money(r.water/r.requested)+' · Descargue '+money(r.unload/r.requested)
   document.querySelectorAll('thead,tbody,tfoot').forEach(el=>el.replaceChildren())
   tableRow('thead',titles)
-  const data=r.houses.map(h=>[h.id,h.request,h.capacity,h.liters,h.liters/(r.assigned||1)*100,h.water,h.unload,h.total])
-  data.push(['Total',r.requested,r.capacity,r.assigned,r.assigned?100:0,r.assigned?r.water:0,r.assigned?r.unload:0,r.total])
-  data.forEach(([id,q,c,l,p,w,d,t],i)=>{
-    const row=tableRow(i===data.length-1?'tfoot':'tbody',[id,num(q),num(c),num(l),num(p)+' %',money(w),money(d),money(t)])
+  const data=r.houses.map(h=>[h.id,h.request,h.request/r.requested*100,h.water,h.unload,h.total])
+  data.push(['Total',r.requested,100,r.water,r.unload,r.total])
+  data.forEach(([id,q,p,w,d,t],i)=>{
+    const row=tableRow(i===data.length-1?'tfoot':'tbody',[id,num(q),num(p)+' %',money(w),money(d),money(t)])
     if(i<data.length-1){
       const meter=document.createElement('meter')
       meter.max=100
       meter.value=p
-      row.cells[4].append(meter)
+      row.cells[2].append(meter)
     }
   })
   $('csv').onclick=()=>download(r,data)
   show(true)
 }
 function download(r,data){
-  const records=[['Fecha',$('date').value],['Disponibles (L)',r.supply],['Sobrante (L)',r.surplus],['Déficit de oferta (L)',r.deficit],['Sin capacidad (L)',r.blocked],['Carrotanque (COP)',r.water],['Descargue (COP)',r.unload],[],titles,...data.map(row=>row.map((v,i)=>i===4?v.toFixed(2).replace('.',',')+'%':v))]
+  const records=[['Fecha',$('date').value],['Litros solicitados',r.requested],['Valor carrotanque ($)',r.water],['Valor descargue ($)',r.unload],[],titles,...data.map(row=>row.map((v,i)=>i===2?v.toFixed(2).replace('.',',')+'%':v))]
   const escape=value=>{
     const s=String(value)
     return '"'+(/^[=+\-@\t\r\n]/.test(s)?"'":"")+s.replaceAll('"','""')+'"'
@@ -236,10 +228,10 @@ $('calc').onclick=$('review').onclick=()=>{
   try{
     if(!$('date').value)throw Error('Selecciona la fecha del pedido.')
     const rows=[...$('rows').children].map(line=>{
-      const [id,q,c]=line.querySelectorAll('input')
-      return {id:id.value.trim(),request:number(q),capacity:number(q)===0&&!c.value?0:number(c)}
+      const [id,q]=line.querySelectorAll('input')
+      return {id:id.value.trim(),request:number(q)}
     })
-    summary(distribute(...fields.slice(1).map(id=>number($(id))),rows))
+    summary(distribute(number($('water')),number($('unload')),rows))
   }catch(err){
     $('error').textContent=err.message
     $('error').scrollIntoView({block:'center'})
