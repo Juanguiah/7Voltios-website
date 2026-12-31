@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; script-src 'unsafe-inline' 'self'; form-action 'none'; base-uri 'none'">
+<title>Gou · Servicios del Oriente</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#123d33;--paper:#fffcf5;--line:#cfdbcf;--mint:#d5ebdf}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 "Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(1100px,90%);margin:auto}
+header,nav,.brand,footer,.line,.row,.catalog a{display:flex;align-items:center;justify-content:space-between}
+header{height:92px}
+.brand{font:bold 42px/1 Arial;letter-spacing:-3px;gap:6px;padding-bottom:6px}
+.brand svg{margin-top:6px}
+small,b{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700}
+small{font-size:11px;background:#ffe0cb;padding:6px 11px;border-radius:30px}
+nav{gap:28px;font-size:16px}
+a{color:inherit;font-weight:600;text-decoration:none}
+nav a{padding:12px 0;border-bottom:3px solid transparent}
+nav [aria-current],nav a:hover{border-color:#ef632f}
+main{outline:none;min-height:65vh}
+.hero{background:#d2ebe1;position:relative;border-radius:22px;overflow:hidden;display:flex;align-items:center}
+.hero div{padding:46px 5%;width:50%;z-index:1}
+.land{position:absolute;width:57%;bottom:0;right:0}
+h1,h2{letter-spacing:-.055em;line-height:1.04}
+h1{font-size:clamp(42px,5.6vw,71px);margin:18px 0}
+h2{font-size:31px;margin:40px 0 18px}
+p{max-width:62ch;overflow-wrap:anywhere}
+.hero p{max-width:34ch;margin-bottom:0}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px}
+.catalog a{gap:18px;border-bottom:1px solid var(--line);padding:24px 4px;font-size:20px}
+.catalog a span{margin-left:auto;font-weight:400}
+.catalog svg{color:#b64116}
+.catalog a:hover,.row:hover{background:#edf3e8}
+footer{border-top:1px solid var(--line);margin-top:55px;padding:25px 0;font-size:14px}
+.inner{max-width:800px;padding-top:26px}
+.inner h1{font-size:clamp(36px,5vw,56px);margin:24px 0}
+form{max-width:580px}
+label{display:block;margin-top:20px;font-weight:600}
+select,input,textarea,button,.btn{font:inherit;color:inherit;padding:14px;border-radius:10px}
+select,input,textarea{display:block;width:100%;background:white;border:1px solid #7e9489;margin-top:8px;font-weight:400}
+textarea{min-height:132px;resize:vertical}
+button,.btn{display:inline-block;background:var(--ink);color:white;border:0;cursor:pointer;font-weight:600;margin-top:16px;padding:15px 23px}
+button:hover,.btn:hover{background:#22664e}
+:focus-visible:not(main){outline:3px solid #cb4818;outline-offset:2px}
+.row,.line{padding:18px 0;border-bottom:1px solid var(--line);gap:14px}
+.row p{margin:5px 0 0;font-size:16px}
+em{font-size:15px;font-style:normal;font-weight:700;background:var(--mint);padding:6px 12px;border-radius:16px;white-space:nowrap}
+.detail{display:grid;grid-template-columns:1fr 1.65fr;gap:25px;margin-top:30px}
+.detail section{background:#f0f3e9;padding:28px;border-radius:18px}
+.detail h2{font-size:24px}
+ol{list-style:none;padding:0;margin:0}
+li{padding:8px 0;color:#58665b}
+.done{color:var(--ink);font-weight:600}
+[aria-current=step],.switch,[role=alert],#warning{color:#a33911}
+.switch{display:inline-block;padding:10px 0}
+@media(max-width:800px){
+.catalog{grid-template-columns:1fr 1fr;gap:0 18px}
+.hero div{padding:30px 5%}
+nav{gap:14px;font-size:14px}
+}
+@media(max-width:650px){
+body{font-size:16px}
+header{height:74px}
+.brand{font-size:37px}
+nav{position:fixed;z-index:4;bottom:0;left:0;width:100%;background:var(--paper);border-top:1px solid var(--line);padding:0 4% env(safe-area-inset-bottom);gap:0;font-size:clamp(13px,3.7vw,16px)}
+nav a{padding:18px 0}
+.hero{display:block}
+.hero div{width:100%;padding:24px 22px 0}
+.hero h1{font-size:clamp(37px,10.8vw,56px);margin:11px 0}
+.hero p{margin:0;font-size:15px;max-width:29ch}
+.land{position:static;display:block;margin:-14px 0 0 auto;width:88%}
+.catalog a{flex-direction:column;align-items:flex-start;gap:8px;font-size:17px;padding:15px 2px;position:relative}
+.catalog a span{position:absolute;right:4px}
+h2{font-size:26px;margin:26px 0 10px}
+.row{align-items:start;flex-direction:column}
+.detail{display:flex;flex-direction:column-reverse}
+.detail section{padding:22px 16px}
+button,.btn{width:100%;text-align:center}
+footer{display:block;font-size:13px;padding-bottom:110px}
+footer span{display:block}
+html{scroll-padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#inicio" aria-label="Gou inicio"><svg width="36" height="38" viewBox="0 0 36 38" aria-hidden="true"><path fill="currentColor" d="M1 16Q1 13 4 11L15 2Q18 0 21 2L32 11Q35 13 35 16V27Q35 36 26 36H10Q1 36 1 27Z"/><path fill="none" stroke="#fff" stroke-width="4" d="M26 16A10 10 0 1 0 27 21H17"/></svg>gou</a>
+<nav aria-label="Principal"></nav>
+<small>Demo · Datos ficticios</small>
+</header>
+<div id="warning" role="status"></div>
+<main tabindex="-1"></main>
+<footer>Gou · Oriente antioqueño <span>Demo no comercial · Sin contratación ni pagos</span></footer>
+<template id="land">
+<svg viewBox="0 0 500 260" aria-hidden="true" class="land">
+<circle cx="342" cy="85" r="58" fill="#ff7041"/>
+<path fill="#a4cec0" d="M0 213Q90 185 140 134T263 110Q316 142 378 114T500 50V260H0"/>
+<path fill="#599e86" d="M0 246Q80 174 162 175T300 150Q375  90 500 135V260H0"/>
+<path fill="#195a48" d="M0 260Q112 183 266 192T500 152V260"/>
+<g fill="#113f35">
+<path id="tree" d="M104 205Q68 209 98 84Q104 62 110 84Q140 209 104 205"/>
+<use href="#tree" transform="translate(55 58) scale(.7)"/>
+<use href="#tree" transform="translate(300 -17)"/>
+<use href="#tree" transform="translate(356 50) scale(.75)"/>
+</g>
+<path fill="#fcf5da" d="M150 207V144L213 86L278 144V207"/>
+<path fill="#efc39a" d="M278 144H380V207H278"/>
+<path fill="#d24f29" d="M213 86H320L387 147H275"/>
+<path stroke="#123d33" stroke-width="8" fill="none" d="M140 151L213 85L280 148H387"/>
+<path fill="#143d33" d="M190 207V175a20 20 0 0 1 40 0V207M302 162h21v26h-21M333 162h21v26h-21"/>
+<circle cx="211" cy="125" r="10" fill="#ff7546"/>
+<path fill="#aed677" d="M0 260Q60 199 209 203T500 211V260"/>
+<path fill="#fff2cd" d="M194 203H226Q210 215 278 224T347 260H250Q266 245 219 236T194 203"/>
+<path fill="#246449" d="M341 260Q382 208 500 193V260"/>
+<path fill="none" stroke="#133f33" stroke-width="3" d="M164 43q8 0 12 7q4-7 12-7m8-14q6 0 9 5q3-5 9-5"/>
+</svg>
+</template>
+<script>const stages = ['Enviada','Visita acordada','Por aprobar','Aprobada','En ejecución','Finalizada']
+const categories = ['Electricidad','Plomería','Pintura','Carpintería','Jardinería','Cerrajería']
+const towns = ['Rionegro','La Ceja','El Retiro','Marinilla','Guarne','El Carmen de Viboral','El Santuario','San Vicente Ferrer','La Unión']
+const estimates = [125000,98000,230000,160000,85000,75000]
+
+function request(id, category, town, description) {
+  if (!categories.includes(category) || !towns.includes(town) ||
+      description.trim().length < 5 || description.length > 360) throw Error('Revisa la descripción y el municipio.')
+  return {id,category,town,description:description.trim(),stage:0}
+}
+
+function advance(job, role, amount) {
+  const allowed = ['pro','pro','client','pro','pro']
+  if (role !== allowed[job.stage] || job.stage >= 5) throw Error('Acción no disponible')
+  if (job.stage === 1) {
+    if (!Number.isInteger(amount) || amount < 1 || amount > 99999999) throw Error('Ingresa un valor entero en pesos.')
+    return {...job,stage:2,amount}
+  }
+  return {...job,stage:job.stage+1}
+}
+
+function settlement(amount) {
+  const fee = Math.round(amount * 0.1)
+  return {fee,net:amount-fee}
+}
+if (typeof module !== 'undefined') module.exports={request,advance,settlement}
+
+const main=document.querySelector('main')
+const key='gou:demo:v2'
+const seed=[
+  request(102,'Plomería','El Retiro','Reparar fuga bajo el lavaplatos de la casa.'),
+  request(101,'Electricidad','Rionegro','Cambiar dos lámparas en la entrada del conjunto.'),
+  request(100,'Jardinería','La Ceja','Podar el seto de la parcelación.')
+]
+function warn(){
+  document.querySelector('#warning').textContent='El navegador bloqueó el almacenamiento. Los cambios duran hasta cerrar o recargar.'
+}
+let jobs=seed
+try { jobs=JSON.parse(localStorage.getItem(key)) || seed } catch { warn() }
+function save(){
+  try { localStorage.setItem(key,JSON.stringify(jobs)) } catch { warn() }
+}
+const money=n=>'$'+n.toLocaleString('es-CO')
+function escapeText(value){
+  const el=document.createElement('span')
+  el.textContent=value
+  return el.innerHTML
+}
+const paths=[
+ 'M14 2L4 14H11L10 22L20 9H13Z',
+ 'M12 2C10 6 4 11 4 14A8 8 0 0 0 20 14C20 11 14 5 12 2ZM8 14Q8 17 11 18',
+ 'M3 3H18V9H3ZM18 6H21V13H12V16M10 16H14V22H10Z',
+ 'M3 8L9 2H17L20 5L16 9L13 6L7 12ZM10 10L19 21L22 18L13 7',
+ 'M4 20L15 9M6 18Q2 4 21 3Q20 21 6 18Z',
+ 'M3 10H21V21H3ZM7 10V7A5 5 0 0 1 17 7V10M12 14V17'
+]
+function icon(i){
+ return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[i]}"/></svg>`
+}
+function home(){
+ return `<section class="hero"><div><b>Oriente antioqueño</b>
+ <h1>¿Qué necesita<br>tu casa hoy?</h1>
+ <p>Simula un servicio para tu hogar, conjunto o parcelación.</p></div>${document.querySelector('#land').innerHTML}</section>
+ <h2>Elige un servicio</h2>
+ <div class="catalog">${categories.map((name,i)=>`<a href="#pedir/${i}">${icon(i)}${name}<span>↗</span></a>`).join('')}</div>
+ <h2>Así funciona Gou</h2><p>Pide una visita. Revisa el precio y aprueba el trabajo antes de que empiece. Sigue cada paso en Mis solicitudes.</p>`
+}
+const examples=[
+ ['Instalar dos lámparas en el comedor','Revisar un interruptor'],
+ ['Reparar una fuga en la cocina','Cambiar la grifería'],
+ ['Pintar el salón','Retocar una fachada'],
+ ['Ajustar una puerta','Reparar un armario'],
+ ['Podar el seto','Cortar el césped'],
+ ['Cambiar la cerradura','Ajustar el cerrojo']
+]
+function form(i){
+ return `<a href="#inicio">← Servicios</a><h1>${categories[i]}</h1>
+ <form id="order"><label>Municipio<select name="town">${towns.map(t=>`<option>${t}</option>`).join('')}</select></label>
+ <label>¿Qué necesitas?<select name="description">${examples[i].map(t=>`<option>${t}</option>`).join('')}</select></label>
+ <p>Elige un ejemplo ficticio. Nadie recibirá la solicitud.</p>
+ <button>Enviar solicitud demo</button><p role="alert"></p></form>`
+}
+function list(pro){
+ const items=jobs.filter(j=>pro || j.mine)
+ const route=pro?'proveedor':'solicitudes'
+ return `<b>${pro?'Panel del proveedor':'Cliente'}</b><h1>${pro?'Servicios en la zona':'Mis solicitudes'}</h1>
+ ${items.map(j=>`<a class="row" href="#${route}/${j.id}"><div><strong>${j.category} · ${j.town}</strong><p>#${j.id} · ${escapeText(j.description)}</p></div><em>${stages[j.stage]} →</em></a>`).join('') || '<p>Aún no tienes solicitudes.</p>'}
+ ${pro?'<p>Modelo en prueba · Comisión del 10 % por servicio terminado y una futura suscripción mensual por definir.</p>':'<a class="btn" href="#inicio">Pedir otro servicio</a>'}`
+}
+function detail(j,pro){
+ const s=j.stage
+ const route=pro?'proveedor':'solicitudes'
+ const steps=stages.map((name,i)=>`<li class="${i<=s?'done':''}" ${i===s?'aria-current="step"':''}>${i<=s?'✓':'○'} ${name}</li>`).join('')
+ let quote=''
+ if(j.amount){
+   const {fee,net}=settlement(j.amount)
+   quote=`<h2>${s===5?'Factura simulada':'Cotización'} · COP</h2>
+   <div class="line">Total del servicio <strong>${money(j.amount)}</strong></div>
+   ${pro?`<div class="line">Comisión Gou (10 %) <span>− ${money(fee)}</span></div>
+   <div class="line">${s===5?'Pago simulado':'Neto estimado'} <strong>${money(net)}</strong></div>`:''}`
+ }
+ const actions=pro?['Aceptar y acordar visita','Registrar cotización','Esperando aprobación del cliente','Iniciar trabajo','Finalizar trabajo']:
+ ['Simular visita y cotización','Simular cotización','Aprobar cotización','Simular inicio','Simular finalización']
+ const action=s===5?'<p>Servicio cerrado. No se movió dinero.</p>':pro && s===2?`<p>${actions[s]}</p>`:
+ `<form id="step">${pro && s===1?'<label>Valor de la visita y el trabajo (COP)<select name="amount"><option value="90000">$90.000</option><option value="150000">$150.000</option><option value="250000">$250.000</option></select></label>':''}
+ <button>${actions[s]}</button><p role="alert"></p></form>`
+ return `<a href="#${route}">← ${pro?'Proveedor':'Mis solicitudes'}</a>
+ <h1>${j.category}</h1><b>#${j.id} · ${j.town}</b><p>${escapeText(j.description)}</p>
+ <div class="detail"><ol>${steps}</ol><section><em>${stages[s]}</em>${quote}${action}
+ ${j.mine?`<a class="switch" href="#${pro?'solicitudes':'proveedor'}/${j.id}">Ver como ${pro?'cliente':'proveedor'} →</a>`:''}</section></div>`
+}
+function render(){
+ const [route,id]=location.hash.slice(1).split('/')
+ const pro=route==='proveedor'
+ const listing=pro || route==='solicitudes'
+ const job=jobs.find(j=>j.id===Number(id) && (pro || j.mine))
+ const order=route==='pedir' && Number.isInteger(Number(id)) && categories[Number(id)]
+ document.querySelector('nav').innerHTML=['inicio','solicitudes','proveedor'].map((r,i)=>
+   '<a href="#'+r+'" '+(r===(listing?route:'inicio')?'aria-current="page"':'')+'>'+['Servicios','Mis solicitudes','Proveedor'][i]+'</a>').join('')
+ main.className=listing||order?'inner':''
+ main.innerHTML=listing?(job?detail(job,pro):list(pro)):order?form(Number(id)):home()
+ main.focus()
+ window.scrollTo(0,0)
+ main.onsubmit=e=>{
+   e.preventDefault()
+   const data=new FormData(e.target)
+   try {
+     if(order){
+       if(!examples[Number(id)].includes(data.get("description"))) throw Error("Selecciona un ejemplo.")
+       const next=request(jobs[0].id+1,order,data.get('town'),data.get('description'))
+       jobs.unshift({...next,mine:true})
+       save()
+       location.hash='solicitudes/'+next.id
+     }else{
+       const actor=pro || job.stage!==2?'pro':'client'
+       const current=!pro && job.stage===0?advance(job,'pro'):job
+       const price=pro?Number(data.get('amount')):estimates[categories.indexOf(job.category)]
+       jobs[jobs.indexOf(job)]=advance(current,actor,price)
+       save()
+       render()
+     }
+   } catch(err){e.target.querySelector('[role=alert]').textContent=err.message}
+ }
+}
+window.addEventListener('hashchange',render)
+render()
+</script>
+</body></html>
